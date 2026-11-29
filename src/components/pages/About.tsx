@@ -128,7 +128,6 @@ export default function About() {
                     ["Based in", studio.city],
                     ["Working since", "2020"],
                     ["Coverage", studio.reach],
-                    ["Education", "B.Com (Computer Application), PIMR Gwalior"],
                     ["Languages", "English, Hindi"],
                   ].map(([k, v]) => (
                     <div key={k} className="border-b border-white/10 py-5 sm:odd:pr-6 sm:even:border-l sm:even:pl-6">

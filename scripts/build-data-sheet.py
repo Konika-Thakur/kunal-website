@@ -56,7 +56,7 @@ sheet(
     ["Field", "Value"],
     [["name", f["name"]], ["role", f["role"]]]
     + [[f"bio {i + 1}", b] for i, b in enumerate(f["bio"])]
-    + [["skills", f["skills"]], ["gear", f["gear"]], ["education", f["education"]]],
+    + [["skills", f["skills"]], ["gear", f["gear"]]],
 )
 sheet(
     "Experience",

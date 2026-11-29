@@ -2,12 +2,14 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useMotionTemplate, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import Header from "../Header";
 import Testimonial from "../Testimonial";
 import { BgVideo, Counter, Marquee, MaskText, ParallaxImg, Reveal } from "../motion";
 import { PlayIcon, useFilmPlayer } from "../media";
+import Camera from "../fx/Camera";
+import { Flip3D, ReelRow, ScrollWords, StackPanel, Tilt, ZoomFilm3D, useStack } from "../scroll3d";
 import { M, brandFilms, brands, categories, founder, musicVideo, propertyFilms, stats, studio, weddingFilms, whatsapp } from "@/data/site";
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -17,16 +19,24 @@ function Hero() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const scale = useTransform(scrollYProgress, [0, 1], [1, 1.15]);
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "35%"]);
-  const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
+  const fade = useTransform(scrollYProgress, [0, 0.7, 1], [1, 0, 0]);
+  const reduced = useReducedMotion();
+  const inset = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [0, 7]);
+  const round = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [0, 48]);
+  const clip = useMotionTemplate`inset(${inset}% ${inset}% ${inset}% ${inset}% round ${round}px)`;
+  const blurPx = useTransform(scrollYProgress, [0, 0.6], reduced ? [0, 0] : [0, 14]);
+  const blur = useMotionTemplate`blur(${blurPx}px)`;
 
   return (
     <section ref={ref} className="relative h-[100svh] min-h-[640px] overflow-hidden bg-ink text-white">
-      <motion.div style={{ scale }} className="absolute inset-0">
-        <BgVideo src="/media/video/home-reel.mp4" srcMobile="/media/video/home-reel-720.mp4" poster="/media/video/home-reel-poster.jpg" />
+      <motion.div style={{ clipPath: clip }} className="absolute inset-0 overflow-hidden">
+        <motion.div style={{ scale }} className="absolute inset-0">
+          <BgVideo src="/media/video/home-reel.mp4" srcMobile="/media/video/home-reel-720.mp4" poster="/media/video/home-reel-poster.jpg" />
+        </motion.div>
+        <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/25 to-black/80" />
       </motion.div>
-      <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/25 to-black/80" />
 
-      <motion.div style={{ y, opacity: fade }} className="wrap relative flex h-full flex-col justify-end pb-14 sm:pb-20">
+      <motion.div style={{ y, opacity: fade, filter: blur }} className="wrap relative flex h-full flex-col justify-end pb-14 sm:pb-20">
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -77,22 +87,25 @@ function Intro() {
             One creative team for the whole journey — concept, storyboard, shoot, drone, edit and final grade.
           </p>
         </Reveal>
-        <Reveal delay={0.1}>
-          <p className="font-serif text-[clamp(30px,4.2vw,62px)] font-normal leading-[1.08]">
-            We make <em className="text-gold-2">films people feel</em> and photographs that make a space impossible to scroll past — for couples,
-            hoteliers and brands across India and beyond.
-          </p>
-        </Reveal>
+        <div>
+          <ScrollWords
+            text="We make films people feel and photographs that make a space impossible to scroll past — for couples, hoteliers and brands across India and beyond."
+            gold={["films", "people", "feel"]}
+            className="font-serif text-[clamp(30px,4.2vw,62px)] font-normal leading-[1.08]"
+          />
+        </div>
       </div>
     </section>
   );
 }
 
 function Categories() {
+  const { ref, progress } = useStack();
   return (
-    <section className="bg-ink text-bone">
+    <section ref={ref} className="relative bg-ink text-bone">
       {categories.map((c, i) => (
-        <Link key={c.slug} href={c.href} className="group relative block h-[78vh] min-h-[520px] overflow-hidden border-t border-white/10">
+        <StackPanel key={c.slug} index={i} count={categories.length} progress={progress}>
+        <Link href={c.href} className="group relative block h-full overflow-hidden">
           <ParallaxImg img={c.cover} alt={c.title} className="absolute inset-0 h-full w-full" strength={90} sizes="100vw" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/20 transition duration-700 group-hover:from-black/70" />
           <div className="wrap relative flex h-full flex-col justify-between py-10">
@@ -112,6 +125,7 @@ function Categories() {
             </div>
           </div>
         </Link>
+        </StackPanel>
       ))}
     </section>
   );
@@ -160,12 +174,12 @@ function Stats() {
     <section className="bg-ink py-24 text-bone">
       <div className="wrap grid grid-cols-2 gap-y-12 lg:grid-cols-4">
         {stats.map((s, i) => (
-          <Reveal key={s.label} delay={i * 0.08} className="border-l border-white/15 pl-6">
+          <Flip3D key={s.label} delay={i * 0.1} className="border-l border-white/15 pl-6">
             <b className="block font-display text-[clamp(56px,7vw,104px)] font-normal leading-none text-gold-2">
               <Counter to={s.n} suffix={s.s} />
             </b>
             <span className="mt-3 block text-[12px] uppercase tracking-[0.2em] text-bone-dim">{s.label}</span>
-          </Reveal>
+          </Flip3D>
         ))}
       </div>
       <div className="mt-24 border-y border-white/10 py-8">
@@ -189,6 +203,7 @@ function FeaturedFilms() {
         <div className="grid gap-5 md:grid-cols-2">
           {picks.map((f, i) => (
             <Reveal key={f.id} delay={(i % 2) * 0.1}>
+              <Tilt>
               <button onClick={() => play(f)} className="group relative block aspect-video w-full overflow-hidden text-left">
                 <Image src={f.cover.src} alt={f.title} fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover transition duration-[1.4s] ease-out group-hover:scale-105" />
                 <span className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
@@ -199,12 +214,36 @@ function FeaturedFilms() {
                   <span className="text-sm text-white/70">{f.sub}</span>
                 </span>
               </button>
+              </Tilt>
             </Reveal>
           ))}
         </div>
       </div>
       {player}
     </section>
+  );
+}
+
+function AirFilm() {
+  return (
+    <ZoomFilm3D
+      src="/media/video/home-scotland.mp4"
+      srcMobile="/media/video/home-scotland-720.mp4"
+      poster="/media/video/home-scotland-poster.jpg"
+      eyebrow="Taychreggan Hotel · Scottish Highlands"
+      title="Every place has a story from above"
+      sub="Drone cinematography planned into every shoot: aerial reveals, establishing shots and property flyovers, graded in-house."
+    />
+  );
+}
+
+function Reels() {
+  const { play, player } = useFilmPlayer();
+  return (
+    <>
+      <ReelRow films={brandFilms} onPlay={play} eyebrow="Brand & hospitality reels" title="Made for the feed" />
+      {player}
+    </>
   );
 }
 
@@ -252,9 +291,12 @@ export default function Home() {
       <main>
         <Hero />
         <Intro />
+        <Camera />
         <Categories />
+        <AirFilm />
         <Founder />
         <Stats />
+        <Reels />
         <Testimonial />
         <FeaturedFilms />
         <Why />

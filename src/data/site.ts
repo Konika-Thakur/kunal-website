@@ -74,7 +74,6 @@ export const founder = {
     "DaVinci Resolve", "Adobe Premiere Pro", "Adobe Lightroom", "Content Strategy", "Influencer Collaboration",
   ],
   gear: ["RED", "Blackmagic", "Sony FX line", "Canon", "Mirrorless & DSLR", "Drones"],
-  education: "B.Com (Computer Application) · PIMR Gwalior · 2019 – 2022 · Grade A+",
 };
 
 export const stats = [
