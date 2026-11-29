@@ -57,7 +57,7 @@ export function ParallaxImg({
   return (
     <motion.div
       ref={ref}
-      className={`relative overflow-hidden ${className}`}
+      className={`${/(^|\s)(absolute|fixed)(\s|$)/.test(className) ? "" : "relative"} overflow-hidden ${className}`}
       initial={{ clipPath: "inset(12% 0 12% 0)" }}
       whileInView={{ clipPath: "inset(0% 0 0% 0)" }}
       viewport={{ once: true, margin: "-40px" }}

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { nav, studio, whatsapp } from "@/data/site";
+import { BookButton } from "./Booking";
 import { Logo } from "./Header";
 import { Reveal } from "./motion";
 
@@ -13,13 +14,16 @@ export default function Footer({ cta = "Let's make something unforgettable", msg
           <h2 className="mt-6 max-w-5xl font-display text-[clamp(48px,9vw,140px)] uppercase leading-[0.92]">{cta}</h2>
         </Reveal>
         <Reveal delay={0.1} className="mt-12 flex flex-wrap gap-4">
+          <BookButton className="group inline-flex items-center gap-3 rounded-full bg-gold px-8 py-4 text-[12px] font-semibold uppercase tracking-[0.22em] text-ink transition hover:bg-gold-2">
+            Book a shoot <span className="transition group-hover:translate-x-1">→</span>
+          </BookButton>
           <a
             href={whatsapp(msg)}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-3 rounded-full bg-gold px-8 py-4 text-[12px] font-semibold uppercase tracking-[0.22em] text-ink transition hover:bg-gold-2"
+            className="inline-flex items-center gap-3 rounded-full border border-bone/30 px-8 py-4 text-[12px] font-semibold uppercase tracking-[0.22em] transition hover:border-bone hover:bg-bone hover:text-ink"
           >
-            WhatsApp us <span className="transition group-hover:translate-x-1">→</span>
+            WhatsApp us
           </a>
           <a
             href={`mailto:${studio.email}`}

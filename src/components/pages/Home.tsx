@@ -9,6 +9,7 @@ import Header from "../Header";
 import Testimonial from "../Testimonial";
 import { BgVideo, Counter, Marquee, MaskText, ParallaxImg, Reveal, ease } from "../motion";
 import { PlayIcon, useFilmPlayer } from "../media";
+import { BookButton } from "../Booking";
 import Camera from "../fx/Camera";
 import { Flip3D, ReelRow, ScrollWords, StackPanel, Tilt, ZoomFilm3D, useStack } from "../scroll3d";
 import { M, brandFilms, brands, categories, founder, musicVideo, propertyFilms, stats, studio, weddingFilms, whatsapp } from "@/data/site";
@@ -111,7 +112,7 @@ function Categories() {
           <ParallaxImg img={c.cover} alt={c.title} className={`absolute inset-0 h-full w-full ${c.coverMobile ? "max-sm:!hidden" : ""}`} strength={90} sizes="100vw" />
           {c.coverMobile && <ParallaxImg img={c.coverMobile} alt={c.title} className="absolute inset-0 h-full w-full sm:!hidden" strength={90} sizes="100vw" />}
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/20 transition duration-700 group-hover:from-black/70" />
-          <div className="wrap relative flex h-full flex-col justify-between py-10">
+          <div className="wrap relative flex h-full flex-col justify-between pb-10 pt-28">
             <div className="flex items-center justify-between text-[11px] font-medium uppercase tracking-[0.25em] text-white/80">
               <span>{c.kicker}</span>
               <span>0{i + 1} / 0{categories.length}</span>
@@ -272,14 +273,9 @@ function Why() {
           ))}
         </div>
         <Reveal className="mt-16 flex flex-wrap items-center gap-5">
-          <a
-            href={whatsapp("Hi Odyra Studio! I'd like to discuss a shoot.")}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-full bg-ink px-8 py-4 text-[12px] font-semibold uppercase tracking-[0.22em] text-bone transition hover:bg-maroon"
-          >
+          <BookButton className="rounded-full bg-ink px-8 py-4 text-[12px] font-semibold uppercase tracking-[0.22em] text-bone transition hover:bg-maroon">
             Start a project →
-          </a>
+          </BookButton>
           <span className="text-sm text-ink/60">{studio.reach}</span>
         </Reveal>
       </div>
@@ -296,8 +292,8 @@ export default function Home() {
         <Intro />
         <Camera />
         <Categories />
-        <AirFilm />
         <Founder />
+        <AirFilm />
         <Stats />
         <Reels />
         <Testimonial />

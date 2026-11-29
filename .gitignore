@@ -17,3 +17,5 @@ next-env.d.ts
 /*.JPG
 /*.pdf
 
+# booking requests saved during local development
+.data

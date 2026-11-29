@@ -87,7 +87,7 @@ export function ZoomFilm3D({
   const shade = useTransform(p, ...full([0.5, 0.75], [0, 0.55]));
 
   return (
-    <section ref={ref} className="relative h-[300vh] bg-ink text-bone">
+    <section ref={ref} className="relative h-[230vh] bg-ink text-bone">
       <div className="sticky top-0 flex h-[100svh] items-center justify-center overflow-hidden [perspective:1400px]">
         <motion.p
           style={{ opacity: leadOpacity, y: leadY }}

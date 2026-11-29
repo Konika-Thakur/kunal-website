@@ -4,7 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { useEffect, useState } from "react";
-import { nav, studio, whatsapp } from "@/data/site";
+import { nav, studio } from "@/data/site";
+import { useBooking } from "./Booking";
 import { lockScroll } from "./SmoothScroll";
 
 export type Theme = "dark" | "ivory" | "stone" | "navy";
@@ -38,6 +39,7 @@ export default function Header({ theme = "dark", overVideo = true }: { theme?: T
   const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const booking = useBooking();
   useMotionValueEvent(scrollY, "change", (v) => setScrolled(v > 60));
 
   useEffect(() => {
@@ -73,14 +75,13 @@ export default function Header({ theme = "dark", overVideo = true }: { theme?: T
                 {n.label}
               </Link>
             ))}
-            <a
-              href={whatsapp("Hi Odyra Studio! I'd like to discuss a shoot.")}
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              type="button"
+              onClick={booking.open}
               className="rounded-full border border-current px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] transition hover:opacity-70"
             >
               Book a shoot
-            </a>
+            </button>
           </nav>
           <button
             aria-label={open ? "Close menu" : "Open menu"}
@@ -125,6 +126,13 @@ export default function Header({ theme = "dark", overVideo = true }: { theme?: T
               ))}
             </nav>
             <div className="space-y-2 text-sm text-bone-dim">
+              <button
+                type="button"
+                onClick={() => { setOpen(false); booking.open(); }}
+                className="mb-5 rounded-full bg-gold px-7 py-3.5 text-[12px] font-semibold uppercase tracking-[0.22em] text-ink"
+              >
+                Book a shoot →
+              </button>
               <a className="block" href={`mailto:${studio.email}`}>{studio.email}</a>
               <a className="block" href={`tel:+${studio.phoneRaw}`}>{studio.phone}</a>
             </div>

@@ -7,16 +7,16 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { Film, Img } from "@/data/site";
 import { lockScroll } from "./SmoothScroll";
 
-function Portal({ children }: { children: React.ReactNode }) {
+export function Portal({ children }: { children: React.ReactNode }) {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   return mounted ? createPortal(children, document.body) : null;
 }
 
-const FOCUSABLE = 'button, [href], iframe, video[controls], [tabindex]:not([tabindex="-1"])';
+const FOCUSABLE = 'button:not([disabled]), [href], input, select, textarea, iframe, video[controls], [tabindex]:not([tabindex="-1"])';
 
 /** Modal behaviour: lock scroll, Escape to close, keep Tab inside the dialog, give focus back on close. */
-function useModal(open: boolean, onClose: () => void, onKey?: (k: string) => void) {
+export function useModal(open: boolean, onClose: () => void, onKey?: (k: string) => void) {
   const close = useRef(onClose);
   const key = useRef(onKey);
   useEffect(() => { close.current = onClose; key.current = onKey; });

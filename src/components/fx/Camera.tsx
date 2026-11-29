@@ -229,7 +229,7 @@ function Pinned() {
   const captionSmall = "wrap pointer-events-none absolute inset-x-0 bottom-8 sm:bottom-12";
 
   return (
-    <section ref={ref} className="relative bg-ink text-bone" style={{ height: "520vh" }} aria-label="The camera behind the films">
+    <section ref={ref} className="relative bg-ink text-bone" style={{ height: "460vh" }} aria-label="The camera behind the films">
       <div
         ref={sticky}
         className="sticky top-0 h-[100svh] overflow-hidden"

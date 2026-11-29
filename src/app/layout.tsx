@@ -3,6 +3,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import { arch, display, sans, serif, tech } from "./fonts";
+import { BookingProvider } from "@/components/Booking";
 import SmoothScroll from "@/components/SmoothScroll";
 import { studio } from "@/data/site";
 import { businessJsonLd, siteUrl } from "@/data/seo";
@@ -31,7 +32,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="grain">
         <a href="#main" className="skip-link">Skip to content</a>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd) }} />
-        <SmoothScroll>{children}</SmoothScroll>
+        <SmoothScroll>
+          <BookingProvider>{children}</BookingProvider>
+        </SmoothScroll>
         <Analytics />
         <SpeedInsights />
       </body>
