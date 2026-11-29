@@ -1,5 +1,6 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { clientIp, rateLimited, saveBooking, storageReady, validateBooking } from "@/lib/bookings";
+import { sendBookingAlert } from "@/lib/notify";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -30,6 +31,8 @@ export async function POST(req: Request) {
 
   try {
     const saved = await saveBooking(result.value);
+    // Email the studio once the reply has gone out, so a slow mail server never delays the visitor.
+    after(() => sendBookingAlert(saved));
     return NextResponse.json({ ok: true, id: saved.id }, { status: 201 });
   } catch (e) {
     console.error("booking save failed", e);
