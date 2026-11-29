@@ -26,7 +26,8 @@ function Hero() {
   const round = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [0, 48]);
   const clip = useMotionTemplate`inset(${inset}% ${inset}% ${inset}% ${inset}% round ${round}px)`;
   const blurPx = useTransform(scrollYProgress, [0, 0.6], reduced ? [0, 0] : [0, 14]);
-  const blur = useMotionTemplate`blur(${blurPx}px)`;
+  // no filter at all until the page scrolls, so the first paint is cheap
+  const blur = useTransform(blurPx, (v) => (v > 0.05 ? `blur(${v}px)` : "none"));
 
   return (
     <section ref={ref} className="relative h-[100svh] min-h-[640px] overflow-hidden bg-ink text-white">
@@ -39,8 +40,8 @@ function Hero() {
 
       <motion.div style={{ y, opacity: fade, filter: blur }} className="wrap relative flex h-full flex-col justify-end pb-14 sm:pb-20">
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ y: 20 }}
+          animate={{ y: 0 }}
           transition={{ delay: 0.15, duration: 0.8, ease }}
           className="eyebrow text-gold-2"
         >
@@ -57,9 +58,9 @@ function Hero() {
           </motion.span>
         </h1>
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.4, duration: 0.8 }}
+          initial={{ y: 16 }}
+          animate={{ y: 0 }}
+          transition={{ delay: 0.2, duration: 0.8, ease }}
           className="mt-8 flex flex-col justify-between gap-6 border-t border-white/25 pt-6 sm:flex-row sm:items-end"
         >
           <p className="max-w-md font-serif text-xl italic leading-snug text-white/85 sm:text-2xl">
