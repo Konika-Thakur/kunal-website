@@ -40,7 +40,13 @@ export default function Header({ theme = "dark", overVideo = true }: { theme?: T
   const [open, setOpen] = useState(false);
   useMotionValueEvent(scrollY, "change", (v) => setScrolled(v > 60));
 
-  useEffect(() => { lockScroll(open); return () => lockScroll(false); }, [open]);
+  useEffect(() => {
+    lockScroll(open);
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    window.addEventListener("keydown", onKey);
+    return () => { lockScroll(false); window.removeEventListener("keydown", onKey); };
+  }, [open]);
   useEffect(() => setOpen(false), [path]);
 
   return (
@@ -54,7 +60,7 @@ export default function Header({ theme = "dark", overVideo = true }: { theme?: T
         }`}
       >
         <div className="wrap flex h-[76px] items-center justify-between">
-          <Link href="/" aria-label="Odyra Studio — home">
+          <Link href="/">
             <Logo />
           </Link>
           <nav className="hidden items-center gap-9 lg:flex">
@@ -79,6 +85,7 @@ export default function Header({ theme = "dark", overVideo = true }: { theme?: T
           <button
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
+            aria-controls="mobile-menu"
             onClick={() => setOpen((o) => !o)}
             className="relative z-[60] grid h-11 w-11 place-items-center lg:hidden"
           >
@@ -97,6 +104,10 @@ export default function Header({ theme = "dark", overVideo = true }: { theme?: T
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}
             transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
+            id="mobile-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu"
             className="fixed inset-0 z-40 flex flex-col justify-between bg-ink px-6 pb-10 pt-28 text-bone lg:hidden"
           >
             <nav className="flex flex-col gap-2">

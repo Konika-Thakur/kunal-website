@@ -39,14 +39,12 @@ export default function Testimonial({ tone = "dark" }: { tone?: "dark" | "stone"
               <video
                 ref={ref}
                 src="/media/video/testimonial.mp4"
-                poster="/media/video/testimonial-poster.jpg"
-                preload="metadata"
+                poster="/media/video/testimonial-poster.webp"
+                preload="none"
                 playsInline
                 className="absolute inset-0 h-full w-full object-cover"
                 onEnded={() => setStarted(false)}
-              >
-                <track kind="captions" />
-              </video>
+              />
               {!started && (
                 <button onClick={play} aria-label="Play client review with sound" className="absolute inset-0 flex flex-col items-center justify-center gap-5 bg-black/30 transition duration-500 hover:bg-black/15">
                   <motion.span

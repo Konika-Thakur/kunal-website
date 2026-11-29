@@ -3,6 +3,7 @@ import Corporate from "@/components/pages/Corporate";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/corporate" },
   title: "Corporate & Event Coverage",
   description: "Conference, award night, launch and leadership portrait coverage — photography and recap films by Odyra Studio.",
   openGraph: { images: ["/media/corporate/c08.jpg"] },

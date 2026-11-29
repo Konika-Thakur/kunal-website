@@ -4,11 +4,10 @@ import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import Header from "../Header";
-import { MaskText, Reveal } from "../motion";
+import { MaskText, Reveal, ease } from "../motion";
 import { PlayIcon, useFilmPlayer } from "../media";
 import { brandFilms, musicVideo, whatsapp, type Film } from "@/data/site";
 
-const ease = [0.16, 1, 0.3, 1] as const;
 
 function Column({ films, anim, offset = "" }: { films: Film[]; anim: string; offset?: string }) {
   return (
@@ -171,7 +170,7 @@ export default function Films() {
   return (
     <>
       <Header theme="dark" />
-      <main>
+      <main id="main">
         <Hero />
         <Reels />
         <Music />

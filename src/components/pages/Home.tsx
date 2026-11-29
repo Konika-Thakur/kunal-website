@@ -4,18 +4,19 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useMotionTemplate, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
+import { preload } from "react-dom";
 import Header from "../Header";
 import Testimonial from "../Testimonial";
-import { BgVideo, Counter, Marquee, MaskText, ParallaxImg, Reveal } from "../motion";
+import { BgVideo, Counter, Marquee, MaskText, ParallaxImg, Reveal, ease } from "../motion";
 import { PlayIcon, useFilmPlayer } from "../media";
 import Camera from "../fx/Camera";
 import { Flip3D, ReelRow, ScrollWords, StackPanel, Tilt, ZoomFilm3D, useStack } from "../scroll3d";
 import { M, brandFilms, brands, categories, founder, musicVideo, propertyFilms, stats, studio, weddingFilms, whatsapp } from "@/data/site";
 
-const ease = [0.16, 1, 0.3, 1] as const;
 
 function Hero() {
   const ref = useRef<HTMLElement>(null);
+  preload("/media/video/home-reel-poster.webp", { as: "image", fetchPriority: "high" });
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const scale = useTransform(scrollYProgress, [0, 1], [1, 1.15]);
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "35%"]);
@@ -31,7 +32,7 @@ function Hero() {
     <section ref={ref} className="relative h-[100svh] min-h-[640px] overflow-hidden bg-ink text-white">
       <motion.div style={{ clipPath: clip }} className="absolute inset-0 overflow-hidden">
         <motion.div style={{ scale }} className="absolute inset-0">
-          <BgVideo src="/media/video/home-reel.mp4" srcMobile="/media/video/home-reel-720.mp4" poster="/media/video/home-reel-poster.jpg" />
+          <BgVideo src="/media/video/home-reel.mp4" srcMobile="/media/video/home-reel-720.mp4" poster="/media/video/home-reel-poster.webp" eager />
         </motion.div>
         <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/25 to-black/80" />
       </motion.div>
@@ -40,7 +41,7 @@ function Hero() {
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6, duration: 1, ease }}
+          transition={{ delay: 0.15, duration: 0.8, ease }}
           className="eyebrow text-gold-2"
         >
           Film &amp; Photography Studio · {studio.city}
@@ -50,7 +51,7 @@ function Hero() {
             className="block whitespace-nowrap text-[clamp(44px,7.5vw,112px)]"
             initial={{ y: "105%" }}
             animate={{ y: "0%" }}
-            transition={{ delay: 0.35, duration: 1.3, ease }}
+            transition={{ delay: 0.1, duration: 1.1, ease }}
           >
             Odyra Studio
           </motion.span>
@@ -58,7 +59,7 @@ function Hero() {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1.1, duration: 1 }}
+          transition={{ delay: 0.4, duration: 0.8 }}
           className="mt-8 flex flex-col justify-between gap-6 border-t border-white/25 pt-6 sm:flex-row sm:items-end"
         >
           <p className="max-w-md font-serif text-xl italic leading-snug text-white/85 sm:text-2xl">
@@ -229,7 +230,7 @@ function AirFilm() {
     <ZoomFilm3D
       src="/media/video/home-scotland.mp4"
       srcMobile="/media/video/home-scotland-720.mp4"
-      poster="/media/video/home-scotland-poster.jpg"
+      poster="/media/video/home-scotland-poster.webp"
       eyebrow="Taychreggan Hotel · Scottish Highlands"
       title="Every place has a story from above"
       sub="Drone cinematography planned into every shoot: aerial reveals, establishing shots and property flyovers, graded in-house."
@@ -288,7 +289,7 @@ export default function Home() {
   return (
     <>
       <Header theme="dark" />
-      <main>
+      <main id="main">
         <Hero />
         <Intro />
         <Camera />

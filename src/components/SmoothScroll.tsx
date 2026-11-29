@@ -22,6 +22,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
 
 /** Pause/resume page scroll (used while a modal is open). */
 export function lockScroll(on: boolean) {
-  if (window.__lenis) on ? window.__lenis.stop() : window.__lenis.start();
+  if (on) window.__lenis?.stop();
+  else window.__lenis?.start();
   document.documentElement.style.overflow = on ? "hidden" : "";
 }

@@ -4,18 +4,17 @@ import Image from "next/image";
 import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motion";
 import { useState } from "react";
 import Header from "../Header";
-import { BgVideo, MaskText, ParallaxImg, Reveal } from "../motion";
+import { BgVideo, MaskText, ParallaxImg, Reveal, ease } from "../motion";
 import { Masonry, PlayIcon, useFilmPlayer } from "../media";
 import { M, weddingFilms, whatsapp, type Film } from "@/data/site";
 
 const W = M.wedding;
-const ease = [0.16, 1, 0.3, 1] as const;
 
 function Hero() {
   const v = M.video["wedding-loop"];
   return (
     <section className="relative h-[100svh] min-h-[620px] overflow-hidden bg-maroon-2 text-ivory">
-      <BgVideo src={v.src} poster={W[1].src} />
+      <BgVideo src={v.src} poster={W[1].src} eager />
       <div className="absolute inset-0 bg-gradient-to-b from-maroon-2/40 via-black/20 to-maroon-2/85" />
       <div className="relative flex h-full flex-col items-center justify-center px-5 text-center">
         <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5, duration: 1.2 }} className="eyebrow text-ivory/80">
@@ -257,7 +256,7 @@ export default function Weddings() {
   return (
     <>
       <Header theme="ivory" />
-      <main>
+      <main id="main">
         <Hero />
         <Intro />
         <Films />

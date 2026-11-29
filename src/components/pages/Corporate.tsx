@@ -3,12 +3,11 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import Header from "../Header";
-import { MaskText, ParallaxImg, Reveal } from "../motion";
+import { MaskText, ParallaxImg, Reveal, ease } from "../motion";
 import { Masonry } from "../media";
 import { M, whatsapp } from "@/data/site";
 
 const C = M.corporate;
-const ease = [0.16, 1, 0.3, 1] as const;
 
 function Hero() {
   const tiles = [
@@ -140,7 +139,7 @@ export default function Corporate() {
   return (
     <>
       <Header theme="navy" overVideo={false} />
-      <main>
+      <main id="main">
         <Hero />
         <Coverage />
         <Feature />

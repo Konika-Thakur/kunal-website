@@ -5,7 +5,8 @@ import { animate, motion, useInView, useReducedMotion, useScroll, useTransform, 
 import { useEffect, useRef, useState } from "react";
 import type { Img } from "@/data/site";
 
-const ease = [0.16, 1, 0.3, 1] as const;
+/** The site's one easing curve. */
+export const ease = [0.16, 1, 0.3, 1] as const;
 
 export function Reveal({
   children, delay = 0, y = 40, className = "", ...rest
@@ -98,27 +99,36 @@ export function Marquee({ items, className = "", sep = "✦", slow = false }: { 
   );
 }
 
-/** Full-bleed muted looping video (falls back to the poster for reduced-motion users). */
-export function BgVideo({ src, srcMobile, poster, className = "" }: { src: string; srcMobile?: string; poster: string; className?: string }) {
+/**
+ * Full-bleed muted looping video (falls back to the poster for reduced-motion users).
+ * The file is only requested when the video is about to scroll into view, unless `eager`
+ * (use that for a video on the first screen).
+ */
+export function BgVideo({ src, srcMobile, poster, className = "", eager = false }: { src: string; srcMobile?: string; poster: string; className?: string; eager?: boolean }) {
   const reduced = useReducedMotion();
   const ref = useRef<HTMLVideoElement>(null);
-  // pick the file after mount so small screens never download the large version
+  // picked after mount, so small screens never download the large version
   const [file, setFile] = useState<string | null>(null);
-  useEffect(() => {
-    setFile(srcMobile && window.matchMedia("(max-width: 900px)").matches ? srcMobile : src);
-  }, [src, srcMobile]);
   useEffect(() => {
     const v = ref.current;
     if (!v) return;
+    const pick = () => setFile(srcMobile && window.matchMedia("(max-width: 900px)").matches ? srcMobile : src);
+    if (eager) { pick(); return; }
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { pick(); io.disconnect(); } }, { rootMargin: "100% 0px" });
+    io.observe(v);
+    return () => io.disconnect();
+  }, [src, srcMobile, eager, reduced]);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || !file) return;
     const io = new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()));
     io.observe(v);
     return () => io.disconnect();
   }, [reduced, file]);
-  if (reduced) return <Image src={poster} alt="" fill priority className={`object-cover ${className}`} />;
+  if (reduced) return <Image src={poster} alt="" fill priority={eager} className={`object-cover ${className}`} />;
   return (
     <video
       ref={ref}
-      key={file ?? "poster"}
       className={`absolute inset-0 h-full w-full object-cover ${className}`}
       src={file ?? undefined}
       poster={poster}
@@ -126,7 +136,7 @@ export function BgVideo({ src, srcMobile, poster, className = "" }: { src: strin
       muted
       loop
       playsInline
-      preload="auto"
+      preload={eager ? "auto" : "metadata"}
       aria-hidden
     />
   );

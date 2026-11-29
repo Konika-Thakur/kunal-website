@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { createPortal } from "react-dom";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { Film, Img } from "@/data/site";
 import { lockScroll } from "./SmoothScroll";
 
@@ -13,14 +13,35 @@ function Portal({ children }: { children: React.ReactNode }) {
   return mounted ? createPortal(children, document.body) : null;
 }
 
+const FOCUSABLE = 'button, [href], iframe, video[controls], [tabindex]:not([tabindex="-1"])';
+
+/** Modal behaviour: lock scroll, Escape to close, keep Tab inside the dialog, give focus back on close. */
 function useModal(open: boolean, onClose: () => void, onKey?: (k: string) => void) {
+  const close = useRef(onClose);
+  const key = useRef(onKey);
+  useEffect(() => { close.current = onClose; key.current = onKey; });
   useEffect(() => {
     if (!open) return;
     lockScroll(true);
-    const h = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); else onKey?.(e.key); };
+    const before = document.activeElement as HTMLElement | null;
+    const items = () => Array.from(document.querySelector("[data-modal]")?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? []);
+    const t = window.setTimeout(() => items()[0]?.focus(), 60);
+    const h = (e: KeyboardEvent) => {
+      if (e.key === "Escape") return close.current();
+      if (e.key === "Tab") {
+        const list = items();
+        if (!list.length) return;
+        const first = list[0], last = list[list.length - 1];
+        const inside = list.includes(document.activeElement as HTMLElement);
+        if (e.shiftKey && (document.activeElement === first || !inside)) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && (document.activeElement === last || !inside)) { e.preventDefault(); first.focus(); }
+        return;
+      }
+      key.current?.(e.key);
+    };
     window.addEventListener("keydown", h);
-    return () => { lockScroll(false); window.removeEventListener("keydown", h); };
-  }, [open, onClose, onKey]);
+    return () => { window.clearTimeout(t); lockScroll(false); window.removeEventListener("keydown", h); before?.focus?.(); };
+  }, [open]);
 }
 
 const youtubeUrl = (f: Film) => `https://www.youtube-nocookie.com/embed/${f.id}?autoplay=1&rel=0&modestbranding=1`;
@@ -35,6 +56,7 @@ export function PlayerModal({ film, onClose }: { film: Film | null; onClose: () 
             role="dialog"
             aria-modal="true"
             aria-label={film.title}
+            data-modal
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -68,9 +90,7 @@ export function PlayerModal({ film, onClose }: { film: Film | null; onClose: () 
                   playsInline
                   preload="metadata"
                   className="absolute inset-0 h-full w-full bg-black object-contain"
-                >
-                  <track kind="captions" />
-                </video>
+                />
               )}
             </motion.div>
             <p className="mt-5 text-center text-sm text-white/70">
@@ -113,6 +133,7 @@ export function Lightbox({ images, index, onClose, onIndex, label }: { images: I
             role="dialog"
             aria-modal="true"
             aria-label={`${label} — photo ${index + 1} of ${images.length}`}
+            data-modal
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

@@ -5,11 +5,10 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 import Header from "../Header";
 import Testimonial from "../Testimonial";
-import { BgVideo, MaskText, ParallaxImg, Reveal } from "../motion";
+import { BgVideo, MaskText, ParallaxImg, Reveal, ease } from "../motion";
 import { Lightbox, PlayIcon, useFilmPlayer } from "../media";
 import { M, propertyFilms, propertyProjects, whatsapp } from "@/data/site";
 
-const ease = [0.16, 1, 0.3, 1] as const;
 
 function Hero() {
   const v = M.video["property-loop"];
@@ -53,7 +52,7 @@ function Hero() {
           transition={{ delay: 0.2, duration: 1.6, ease }}
           className="relative aspect-[4/3] w-full overflow-hidden lg:aspect-[5/4]"
         >
-          <BgVideo src={v.src} poster={v.poster} />
+          <BgVideo src={v.src} poster={v.poster} eager />
           <div className="absolute bottom-0 left-0 flex gap-6 bg-stone/90 px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.18em] backdrop-blur">
             <span>4K</span><span>HDR</span><span>Aerial</span><span>Walkthrough</span>
           </div>
@@ -220,7 +219,7 @@ export default function Property() {
   return (
     <>
       <Header theme="stone" overVideo={false} />
-      <main>
+      <main id="main">
         <Hero />
         <Services />
         <Projects />

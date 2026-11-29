@@ -15,7 +15,7 @@ export const businessJsonLd = {
   description: studio.tagline,
   url: siteUrl,
   logo: `${siteUrl}/icon.svg`,
-  image: `${siteUrl}/media/video/home-reel-poster.jpg`,
+  image: `${siteUrl}/og.jpg`,
   telephone: studio.phone,
   email: studio.email,
   address: {

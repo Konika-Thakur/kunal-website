@@ -3,6 +3,7 @@ import Weddings from "@/components/pages/Weddings";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/weddings" },
   title: "Wedding Films & Photography",
   description: "Cinematic wedding films and editorial wedding photography by Odyra Studio — Delhi-NCR, destination and pan-India.",
   openGraph: { images: ["/media/wedding/w08.jpg"] },

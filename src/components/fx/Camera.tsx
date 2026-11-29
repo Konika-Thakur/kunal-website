@@ -23,7 +23,7 @@ const ASPECT = FRONT.w / FRONT.h;
 // lens opening in the front photo, fitted to the inner edge of the filter ring (fractions of width / height)
 const LENS = { cx: 1755 / 2000, cy: 1036 / 1449, rx: 113 / 2000, ry: 320 / 2000, rot: 18.3 };
 
-const FILM = { src: "/media/video/showreel.mp4", poster: "/media/video/showreel-poster.jpg" };
+const FILM = { src: "/media/video/showreel.mp4", poster: "/media/video/showreel-poster.webp" };
 const INTRO_SECONDS = 2.4;
 
 function useSize(ref: React.RefObject<HTMLElement | null>) {
@@ -38,23 +38,26 @@ function useSize(ref: React.RefObject<HTMLElement | null>) {
   return s;
 }
 
-/** Muted looping film that only plays while on screen. */
+/** Muted looping film: the file is requested only when it nears the screen, and it plays only while on screen. */
 function Film({ className = "" }: { className?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
+  const [near, setNear] = useState(false);
   useEffect(() => {
     const v = ref.current;
     if (!v) return;
-    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()));
-    io.observe(v);
-    return () => io.disconnect();
+    const load = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); load.disconnect(); } }, { rootMargin: "100% 0px" });
+    const play = new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()));
+    load.observe(v);
+    play.observe(v);
+    return () => { load.disconnect(); play.disconnect(); };
   }, []);
   return (
-    <video ref={ref} className={`h-full w-full object-cover ${className}`} src={FILM.src} poster={FILM.poster} muted loop playsInline preload="metadata" aria-hidden />
+    <video ref={ref} className={`h-full w-full object-cover ${className}`} src={near ? FILM.src : undefined} poster={FILM.poster} autoPlay muted loop playsInline preload="metadata" aria-hidden />
   );
 }
 
 /** The film seen through the lens: an ellipse matching the glass, sitting behind the photo. */
-function LensFilm({ glow }: { glow: MotionValue<number> | number }) {
+function LensFilm({ glow, live = false }: { glow: MotionValue<number> | number; live?: boolean }) {
   return (
     <div
       aria-hidden
@@ -69,7 +72,8 @@ function LensFilm({ glow }: { glow: MotionValue<number> | number }) {
     >
       {/* counter-rotated and oversized so the film stays level and fills the tilted ellipse */}
       <div className="absolute left-1/2 top-1/2 h-[120%] w-[340%] -translate-x-1/2 -translate-y-1/2" style={{ transform: `translate(-50%,-50%) rotate(${-LENS.rot}deg)` }}>
-        <Film />
+        {/* a still frame here; the one live video is the full-screen portal that takes over as the lens grows */}
+        {live ? <Film /> : <Image src={FILM.poster} alt="" fill sizes="320px" className="object-cover" />}
       </div>
       <motion.span style={{ opacity: glow }} className="absolute inset-0 bg-[radial-gradient(circle_at_40%_35%,rgba(226,196,142,.35),transparent_60%)]" />
     </div>
@@ -188,7 +192,7 @@ function Pinned() {
               <motion.div style={intro.style} className="absolute inset-0 [perspective:1800px]">
                 {/* rear view: what you see first */}
                 <motion.div style={{ rotateY: rearRot, opacity: rearOp, scale: turnScale }} className="absolute inset-0">
-                  <Image src={REAR.src} alt="" fill sizes="(min-width: 1200px) 1120px, 94vw" priority className="select-none object-contain" draggable={false} />
+                  <Image src={REAR.src} alt="" fill sizes="(min-width: 1200px) 1120px, 94vw" className="select-none object-contain" draggable={false} />
                 </motion.div>
                 {/* front view, with the film behind the lens glass */}
                 <motion.div style={{ rotateY: frontRot, opacity: frontOp, scale: turnScale }} className="absolute inset-0">
@@ -237,7 +241,7 @@ function Still() {
     <section className="bg-ink py-24 text-bone">
       <div className="wrap">
         <div className="relative mx-auto w-full max-w-[1000px]" style={{ aspectRatio: `${ASPECT}` }}>
-          <LensFilm glow={0.6} />
+          <LensFilm glow={0.6} live />
           <Image src={FRONT.src} alt="Sony α7 IV mirrorless camera with a 24–105 mm lens" fill sizes="(min-width: 1100px) 1000px, 100vw" className="object-contain" />
         </div>
         <p className="eyebrow mt-10 text-gold-2">Through the lens</p>

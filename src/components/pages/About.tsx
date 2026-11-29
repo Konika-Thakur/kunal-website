@@ -4,11 +4,10 @@ import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import Header from "../Header";
-import { MaskText, ParallaxImg, Reveal } from "../motion";
-import { M, brands, founder, stats, studio } from "@/data/site";
+import { MaskText, ParallaxImg, Reveal, ease } from "../motion";
+import { M, brandGroups, founder, stats, studio } from "@/data/site";
 import { Counter } from "../motion";
 
-const ease = [0.16, 1, 0.3, 1] as const;
 
 /** Silent looping film of Kunal; visitors can switch the sound on. */
 function AboutFilm() {
@@ -40,7 +39,7 @@ function AboutFilm() {
         key={file}
         className="absolute inset-0 h-full w-full object-cover"
         src={`/media/video/${file}.mp4`}
-        poster={`/media/video/${file}-poster.jpg`}
+        poster={`/media/video/${file}-poster.webp`}
         autoPlay={!reduced}
         muted
         loop
@@ -64,7 +63,7 @@ export default function About() {
   return (
     <>
       <Header theme="dark" overVideo={false} />
-      <main className="bg-ink text-bone">
+      <main id="main" className="bg-ink text-bone">
         {/* full-screen film of Kunal at sunset */}
         <section className="relative h-[100svh] min-h-[640px] overflow-hidden">
           <AboutFilm />
@@ -153,31 +152,29 @@ export default function About() {
           </div>
         </section>
 
-        {/* experience timeline */}
+        {/* brands we've worked with */}
         <section className="bg-bone py-24 text-ink sm:py-32">
           <div className="wrap grid gap-14 lg:grid-cols-[0.6fr_1.4fr]">
             <div className="lg:sticky lg:top-28 lg:self-start">
-              <p className="eyebrow text-maroon">Career</p>
-              <MaskText lines={["Experience"]} className="mt-4 font-display text-[clamp(52px,7vw,104px)] uppercase leading-none" />
-              <p className="mt-5 max-w-xs text-ink/60">From boutique hotels to luxury resorts in India and Zanzibar — and 100+ independent projects since 2020.</p>
+              <p className="eyebrow text-maroon">Clients</p>
+              <MaskText lines={["Brands we've", "worked with"]} className="mt-4 font-display text-[clamp(48px,6.4vw,96px)] uppercase leading-[0.92]" />
+              <p className="mt-5 max-w-xs text-ink/60">Hotels, fashion labels and brands in India and beyond, with 100+ projects since 2020.</p>
             </div>
-            <ol className="relative border-l border-ink/15">
-              {founder.experience.map((e, i) => (
-                <li key={e.org} className="relative pb-12 pl-10 last:pb-0">
-                  <Reveal delay={i * 0.06}>
-                    <span aria-hidden className={`absolute -left-[7px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-bone ${i === 0 ? "bg-maroon" : "bg-ink/40"}`} />
-                    <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-maroon">{e.when} · {e.where}</p>
-                    <h3 className="mt-2 font-display text-[clamp(26px,2.8vw,38px)] uppercase leading-tight">{e.org}</h3>
-                    <p className="mt-1 font-serif text-xl italic text-ink/70">{e.role}</p>
-                    <ul className="mt-4 space-y-2 text-[15.5px] leading-relaxed text-ink/75">
-                      {e.points.map((p) => (
-                        <li key={p} className="relative pl-5 before:absolute before:left-0 before:top-[0.7em] before:h-px before:w-2.5 before:bg-maroon">{p}</li>
-                      ))}
-                    </ul>
-                  </Reveal>
-                </li>
+            <div className="space-y-14">
+              {brandGroups.map((g, gi) => (
+                <Reveal key={g.group} delay={gi * 0.06}>
+                  <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-maroon">{g.group}</p>
+                  <ul className="mt-4 border-t border-ink/15">
+                    {g.items.map((b) => (
+                      <li key={b.name} className="flex flex-col gap-1 border-b border-ink/15 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
+                        <span className="font-display text-[clamp(22px,2.4vw,32px)] uppercase leading-tight">{b.name}</span>
+                        <span className="font-serif text-[17px] italic text-ink/65 sm:text-right">{b.note}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </Reveal>
               ))}
-            </ol>
+            </div>
           </div>
         </section>
 
@@ -210,17 +207,6 @@ export default function About() {
           </div>
         </section>
 
-        {/* trusted by */}
-        <section className="border-t border-white/10 py-16">
-          <div className="wrap">
-            <p className="eyebrow text-center text-bone-dim">Trusted by</p>
-            <div className="mx-auto mt-8 flex max-w-5xl flex-wrap items-center justify-center gap-x-8 gap-y-3 font-serif text-[clamp(20px,2.2vw,30px)] italic text-bone/80">
-              {brands.map((b) => (
-                <span key={b}>{b}</span>
-              ))}
-            </div>
-          </div>
-        </section>
       </main>
     </>
   );

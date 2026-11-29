@@ -58,15 +58,10 @@ sheet(
     + [[f"bio {i + 1}", b] for i, b in enumerate(f["bio"])]
     + [["skills", f["skills"]], ["gear", f["gear"]]],
 )
-sheet(
-    "Experience",
-    ["Role", "Organisation", "When", "Where", "Highlights"],
-    [[e["role"], e["org"], e["when"], e["where"], "\n".join(e["points"])] for e in f["experience"]],
-)
 
 # --- Stats / brands / nav ---------------------------------------------------
 sheet("Stats", ["Number", "Suffix", "Label"], [[s["n"], s["s"], s["label"]] for s in d["stats"]])
-sheet("Brands", ["#", "Brand"], [[i + 1, b] for i, b in enumerate(d["brands"])])
+sheet("Brands", ["Group", "Brand", "What we made"], [[g["group"], i["name"], i["note"]] for g in d["brandGroups"] for i in g["items"]])
 sheet("Navigation", ["Label", "URL"], [[n["label"], n["href"]] for n in d["nav"]])
 
 # --- Categories -------------------------------------------------------------

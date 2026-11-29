@@ -8,7 +8,7 @@ Next.js 15 + Tailwind + Framer Motion portfolio site for Kunal Nagia (Odyra Stud
 |---|---|
 | Code | `src/app` (pages), `src/components`, config files in the root |
 | Site data (text, films, contact, experience) | `src/data/site.ts`, `src/data/media.json` |
-| **Data as a spreadsheet** | [`data/kunal-website-data.xlsx`](data/kunal-website-data.xlsx) — Studio, Founder, Experience, Stats, Brands, Navigation, Categories, Films, Property Projects, Media Library, All Assets |
+| **Data as a spreadsheet** | [`data/kunal-website-data.xlsx`](data/kunal-website-data.xlsx) — Studio, Founder, Stats, Brands (with what we made for each), Navigation, Categories, Films, Property Projects, Media Library, All Assets |
 | Logo / favicon | `src/app/icon.svg` |
 | Images | `public/media/wedding`, `property`, `corporate`, `kunal`, `films` (posters) |
 | Videos | `public/media/video` (hero loops, testimonial), `public/media/films` (wedding, property and brand films) |

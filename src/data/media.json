@@ -669,19 +669,19 @@
  "video": {
   "showreel": {
    "src": "/media/video/showreel.mp4",
-   "poster": "/media/video/showreel-poster.jpg",
+   "poster": "/media/video/showreel-poster.webp",
    "w": 1280,
    "h": 720
   },
   "wedding-loop": {
    "src": "/media/video/wedding-loop.mp4",
-   "poster": "/media/video/wedding-loop-poster.jpg",
+   "poster": "/media/video/wedding-loop-poster.webp",
    "w": 1280,
    "h": 720
   },
   "property-loop": {
    "src": "/media/video/property-loop.mp4",
-   "poster": "/media/video/property-loop-poster.jpg",
+   "poster": "/media/video/property-loop-poster.webp",
    "w": 1280,
    "h": 720
   }

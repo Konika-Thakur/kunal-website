@@ -35,40 +35,6 @@ export const founder = {
     "He has directed 100+ projects across destination weddings, corporate shoots, fashion campaigns and brand films, collaborated with 50+ creators across India, and worked with hospitality names including ITC, Seclude Hotels and Eight Continents Hotels & Resorts.",
     "From concept and storyboard to drone work, lighting and the final grade, every frame is built end-to-end in-house.",
   ],
-  experience: [
-    {
-      role: "Cinematographer & Content Creator",
-      org: "Eight Continents Hotels & Resorts",
-      when: "Oct 2024 — Present",
-      where: "Gurugram / On-site",
-      points: [
-        "Leading content creation for a portfolio of luxury properties in India and Zanzibar.",
-        "Cinematic property reels, guest-experience videos and festive campaign films.",
-        "Drone cinematography, short-form social content and branded storytelling.",
-      ],
-    },
-    {
-      role: "Cinematographer & Photographer",
-      org: "Seclude Hotels Home Style",
-      when: "Apr 2023 — Sep 2024",
-      where: "New Delhi / On-site",
-      points: [
-        "Property showcases and event coverage across boutique hotel locations.",
-        "Camera, lighting, sound and edit for YouTube and Instagram content.",
-      ],
-    },
-    {
-      role: "Creative Director, Photographer & Cinematographer",
-      org: "Freelance / Agency",
-      when: "2020 — Present",
-      where: "Delhi-NCR / Pan India",
-      points: [
-        "Directed 100+ projects — destination weddings, corporate shoots, fashion campaigns, brand films.",
-        "Luxury lifestyle content with ITC Storii, Ahmedabad.",
-        "50+ creator collaborations on influencer-driven projects and campaigns.",
-      ],
-    },
-  ],
   skills: [
     "Cinematography", "Direction", "Drone Filming", "Storyboarding", "Lighting Design",
     "DaVinci Resolve", "Adobe Premiere Pro", "Adobe Lightroom", "Content Strategy", "Influencer Collaboration",
@@ -83,16 +49,43 @@ export const stats = [
   { n: 3, s: "", label: "Countries — India, Zanzibar & Scotland" },
 ];
 
-export const brands = [
-  "ITC Storii",
-  "Eight Continents Hotels & Resorts",
-  "Seclude Hotels",
-  "Hyatt Regency Dehradun",
-  "Lakmé Fashion Week",
-  "TT Luxury Pret",
-  "Sariska Astroport",
-  "Kili Paul",
+export type BrandGroup = { group: string; items: { name: string; note: string }[] };
+
+/** Brands and properties the studio has made work for, with what was made. */
+export const brandGroups: BrandGroup[] = [
+  {
+    group: "Hotels & hospitality",
+    items: [
+      { name: "ITC Storii", note: "Luxury lifestyle content · Ahmedabad" },
+      { name: "Eight Continents Hotels & Resorts", note: "Property reels, guest-experience and festive campaign films · India & Zanzibar" },
+      { name: "Seclude Hotels", note: "Property films · Palampur, Kasauli and Shimla" },
+      { name: "Hyatt Regency Dehradun", note: "Resort & spa venue film" },
+      { name: "Taychreggan Hotel", note: "Aerial property film · Scottish Highlands" },
+      { name: "One Amiras, Udaipur", note: "Luxury villa reel" },
+      { name: "Hanric Ikshana, Nainital", note: "Hotel reel" },
+      { name: "Sariska Astroport", note: "“Wild meets luxury” reel" },
+      { name: "Bindi Yoga Retreat", note: "Wellness reel" },
+    ],
+  },
+  {
+    group: "Fashion & lifestyle",
+    items: [
+      { name: "Lakmé Fashion Week", note: "Runway film · Nexa" },
+      { name: "TT Luxury Pret", note: "Autumn–Winter 2024 campaign" },
+    ],
+  },
+  {
+    group: "Brands, food & music",
+    items: [
+      { name: "Seethal Group", note: "Corporate brand reel" },
+      { name: "Satte", note: "32-year anniversary reel" },
+      { name: "8C Café", note: "Food & beverage reel" },
+      { name: "Kili Paul × Akil The Brain", note: "Music video · Aja Aja" },
+    ],
+  },
 ];
+
+export const brands = brandGroups.flatMap((g) => g.items.map((i) => i.name));
 
 export type Category = {
   slug: string;
