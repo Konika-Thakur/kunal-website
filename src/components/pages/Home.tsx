@@ -108,7 +108,8 @@ function Categories() {
       {categories.map((c, i) => (
         <StackPanel key={c.slug} index={i} count={categories.length} progress={progress}>
         <Link href={c.href} className="group relative block h-full overflow-hidden">
-          <ParallaxImg img={c.cover} alt={c.title} className="absolute inset-0 h-full w-full" strength={90} sizes="100vw" />
+          <ParallaxImg img={c.cover} alt={c.title} className={`absolute inset-0 h-full w-full ${c.coverMobile ? "max-sm:!hidden" : ""}`} strength={90} sizes="100vw" />
+          {c.coverMobile && <ParallaxImg img={c.coverMobile} alt={c.title} className="absolute inset-0 h-full w-full sm:!hidden" strength={90} sizes="100vw" />}
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/20 transition duration-700 group-hover:from-black/70" />
           <div className="wrap relative flex h-full flex-col justify-between py-10">
             <div className="flex items-center justify-between text-[11px] font-medium uppercase tracking-[0.25em] text-white/80">

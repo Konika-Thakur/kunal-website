@@ -94,6 +94,8 @@ export type Category = {
   kicker: string;
   blurb: string;
   cover: Img;
+  /** optional vertical cover for phones, when the wide one would crop badly */
+  coverMobile?: Img;
 };
 
 export const categories: Category[] = [
@@ -119,7 +121,8 @@ export const categories: Category[] = [
     title: "Brand Films",
     kicker: "03 — Commercial",
     blurb: "Campaign films, social reels and music videos for fashion, hospitality and lifestyle brands.",
-    cover: M.posters["1QHIfP2PRempgCgCoafq0531b-2RlhmpQ"],
+    cover: { src: "/media/films/brand-films-cover.jpg", w: 2397, h: 1280 },
+    coverMobile: { src: "/media/films/brand-films-cover-mobile.jpg", w: 720, h: 1280 },
   },
   {
     slug: "corporate",
